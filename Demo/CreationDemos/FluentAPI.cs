@@ -41,7 +41,7 @@ public class FluentAPI
             .AddHeading(":white_check_mark: Project Status", 2)
             .AddBulletList([
                 ":white_check_mark: Stable fluent API",
-                ":white_check_mark: Targets .NET 8, .NET 10",
+                ":white_check_mark: Targets .NET 10",
                 ":white_check_mark: Mermaid diagram rendering",
                 ":construction: Ordered lists — *coming soon*",
                 ":construction: Tables — *coming soon*",

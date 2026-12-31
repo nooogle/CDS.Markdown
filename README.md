@@ -6,7 +6,7 @@
 [![NuGet](https://img.shields.io/nuget/v/CDS.Markdown.svg)](https://www.nuget.org/packages/CDS.Markdown/)
 [![License](https://img.shields.io/github/license/nooogle/CDS.Markdown)](LICENSE.txt)
 
-**CDS.Markdown** is a comprehensive .NET library for both **rendering** and **generating** Markdown. It is designed for easy integration into your .NET 8 and .NET 10 applications.
+**CDS.Markdown** is a comprehensive .NET library for both **rendering** and **generating** Markdown. It is designed for easy integration into your .NET 10 applications.
 
 ## Two packages
 

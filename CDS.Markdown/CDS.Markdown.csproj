@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net8.0-windows;net10.0-windows</TargetFrameworks>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
@@ -26,11 +26,11 @@
     <!--
       MSB3277: WindowsBase version conflict warning
 
-      This project targets .NET 8 WinForms, which references WindowsBase, Version=4.0.0.0.
+      This project targets .NET 10 WinForms, which references WindowsBase, Version=4.0.0.0.
       The Microsoft.Web.WebView2 NuGet package also brings in a WPF wrapper assembly
       (Microsoft.Web.WebView2.Wpf) that references WindowsBase, Version=5.0.0.0.
 
-      .NET 8 resolves these conflicts at runtime, and our project does not use WPF,
+      .NET 10 resolves these conflicts at runtime, and our project does not use WPF,
       so this warning is safe to suppress. The NoWarn property below disables MSB3277
       to keep the build output clean.
     -->
@@ -67,8 +67,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" />
-    <PackageReference Include="Markdig" Version="1.8.0" />
+    <PackageReference Include="Microsoft.Web.WebView2" />
+    <PackageReference Include="Markdig" />
   </ItemGroup>
 
   <ItemGroup>

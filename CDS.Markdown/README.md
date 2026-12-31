@@ -3,7 +3,6 @@
 A comprehensive .NET library for rendering and generating Markdown in WinForms applications.
 
 **Compatible with:**
-- .NET 8
 - .NET 10
 
 ## Features

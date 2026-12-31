@@ -6,20 +6,34 @@
     <NuGetAudit>true</NuGetAudit>
     <NuGetAuditMode>all</NuGetAuditMode>
     <WarningsAsErrors Condition="'$(CI)' == 'true'">$(WarningsAsErrors);NU1903;NU1904</WarningsAsErrors>
+    <!-- TreatWarningsAsErrors would otherwise make every advisory an error in Release. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1901;NU1902</WarningsNotAsErrors>
+    <WarningsNotAsErrors Condition="'$(CI)' != 'true'">$(WarningsNotAsErrors);NU1903;NU1904</WarningsNotAsErrors>
   </PropertyGroup>
   <PropertyGroup>
     <Company>Carpe Diem Systems</Company>
     <Copyright>Carpe Diem Systems (c) 2025</Copyright>
     <Authors>Jon Shadforth</Authors>
-    <!-- MinVer: uppercase 'V' tag prefix, matching the fleet-wide convention -->
-    <MinVerTagPrefix>V</MinVerTagPrefix>
   </PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="MinVer" Version="8.0.0">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
-  </ItemGroup>
+  <PropertyGroup>
+    <!-- MinVer: new tags use a lowercase v prefix, e.g. v1.2.3. Releases up to
+         V1.5.7 kept their uppercase tags: MinVer matches the prefix
+         case-insensitively, so they still count as earlier versions. -->
+    <MinVerTagPrefix>v</MinVerTagPrefix>
+
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors Condition="'$(Configuration)' == 'Release'">true</TreatWarningsAsErrors>
+
+    <!-- Reproducible builds -->
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+
+    <!-- WinForms; ignored by other projects -->
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <ForceDesignerDpiUnaware>true</ForceDesignerDpiUnaware>
+  </PropertyGroup>
 
 </Project>
