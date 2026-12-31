@@ -8,6 +8,8 @@
     <IsPackable>false</IsPackable>
     <EnableMSTestRunner>true</EnableMSTestRunner>
     <OutputType>Exe</OutputType>
+    <!-- DemoAppLauncher finds Demo.exe from [CallerFilePath], so CI must not rewrite source paths here. -->
+    <DeterministicSourcePaths>false</DeterministicSourcePaths>
   </PropertyGroup>
 
   <ItemGroup>
