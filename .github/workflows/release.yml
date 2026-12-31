@@ -3,7 +3,7 @@ name: Release
 on:
   push:
     tags:
-      - 'V*.*.*' # Triggers on version tags like V1.2.3
+      - 'v*.*.*' # Triggers on version tags like v1.2.3
 
 permissions:
   contents: write
@@ -23,11 +23,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-
-      - name: Setup .NET 8
-        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
-        with:
-          dotnet-version: '8.x'
 
       - name: Setup .NET 10
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0

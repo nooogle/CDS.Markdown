@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <PackageReference Include="CDS.WinFormsMenus" Version="1.1.6" />
+    <PackageReference Include="CDS.WinFormsMenus" />
   </ItemGroup>
 
   <ItemGroup>
@@ -83,7 +83,7 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFrameworks>net8.0-windows;net10.0-windows</TargetFrameworks>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -92,11 +92,11 @@
         <!--
       MSB3277: WindowsBase version conflict warning
 
-      This project targets .NET 8 WinForms, which references WindowsBase, Version=4.0.0.0.
+      This project targets .NET 10 WinForms, which references WindowsBase, Version=4.0.0.0.
       The Microsoft.Web.WebView2 NuGet package also brings in a WPF wrapper assembly
       (Microsoft.Web.WebView2.Wpf) that references WindowsBase, Version=5.0.0.0.
 
-      .NET 8 resolves these conflicts at runtime, and our project does not use WPF,
+      .NET 10 resolves these conflicts at runtime, and our project does not use WPF,
       so this warning is safe to suppress. The NoWarn property below disables MSB3277
       to keep the build output clean.
     -->

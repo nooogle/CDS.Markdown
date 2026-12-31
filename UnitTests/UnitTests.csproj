@@ -1,19 +1,21 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net8.0-windows;net10.0-windows</TargetFrameworks>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <EnableMSTestRunner>true</EnableMSTestRunner>
+    <OutputType>Exe</OutputType>
 
     <!--
       MSB3277: WindowsBase version conflict warning
 
-      This project targets .NET 8 WinForms, which references WindowsBase, Version=4.0.0.0.
+      This project targets .NET 10 WinForms, which references WindowsBase, Version=4.0.0.0.
       The Microsoft.Web.WebView2 NuGet package also brings in a WPF wrapper assembly
       (Microsoft.Web.WebView2.Wpf) that references WindowsBase, Version=5.0.0.0.
 
-      .NET 8 resolves these conflicts at runtime, and our project does not use WPF,
+      .NET 10 resolves these conflicts at runtime, and our project does not use WPF,
       so this warning is safe to suppress. The NoWarn property below disables MSB3277
       to keep the build output clean.
     -->
@@ -21,10 +23,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
-    <PackageReference Include="MSTest" Version="4.5.3" />
-    <PackageReference Include="System.Text.Json" Version="10.0.16" Condition="'$(TargetFramework)' == 'net8.0-windows'" />
+    <PackageReference Include="AwesomeAssertions" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="MSTest" />
   </ItemGroup>
 
   <ItemGroup>
